@@ -1,4 +1,4 @@
-# Guia de Deploy — SENX CTI 1.5.0.0
+# Guia de Deploy — SENX CTI 2.0.0.0
 
 Este guia ensina o passo a passo para colocar o **SENX CTI** online utilizando **Neon.tech** (PostgreSQL) e **Render.com** (serviço Web com Docker).
 
@@ -73,6 +73,6 @@ Os nomes Gemini acima são os padrões do código, não garantia de disponibilid
 
 Não execute o setup de banco novamente sobre uma base existente. A tabela de múltiplos atendentes `ClienteUsuario` também é criada/preenchida pelo repositório durante uso; confirme sua existência e as permissões do usuário da aplicação. O healthcheck não substitui teste de login, snapshot, upload e reprodução. Planos, custos e disponibilidade devem ser conferidos no painel dos provedores.
 
-## Prioridade de análise no código atual
+## Schema e recursos da v2.0.0.0
 
-Apesar da versão exibida permanecer v1.5.0.0, o código inclui `priority` (0 normal, 1 média, 2 alta) e `priorityReason`, independentes da nota. O snapshot prioriza esses registros antes da data. Bancos antigos precisam de `Banco_De_Dados/migrations/1.5.1-prioridade-analise.sql` (nome do arquivo preservado); os schemas de instalação nova já incluem as colunas. Essa migração não foi executada nesta revisão documental.
+Na versão `2.0.0.0`, o sistema utiliza `priority` (`0` normal, `1` média, `2` alta) e `priorityReason`, compromissos editáveis na revisão humana (`RevisaoHumana.Compromissos`), liderança de departamentos restrita a administradores (`Equipe.IdLider`) e exportação visual de relatórios em PDF. Os schemas de instalação nova (`neon-setup.sql` e `senx-1.0.0-limpo.sql`) já contêm todas as colunas, e o repositório garante de forma idempotente `ClienteUsuario`, `RevisaoHumana.Compromissos` e `Equipe.IdLider` em tempo de execução. Bancos anteriores à prioridade precisam de `Banco_De_Dados/migrations/1.5.1-prioridade-analise.sql`.

@@ -1,4 +1,4 @@
-# Documentação Técnica — Projeto SENX CTI · 1.5.0.0
+# Documentação Técnica — Projeto SENX CTI · 2.0.0.0
 
 Esta pasta reúne os artefatos visuais de modelagem do banco de dados e a ferramenta de diagnóstico portátil do **Projeto SENX — CTI**.
 
@@ -10,7 +10,7 @@ Esta pasta reúne os artefatos visuais de modelagem do banco de dados e a ferram
 | `CTI_DER-Página-DER.drawio.png` | Diagrama Entidade-Relacionamento (DER) lógico das tabelas do banco. |
 | `Ferramentas/Diagnostico/` | Utilitário web independente para inspeção e diagnóstico da suíte (`npm run diagnostico`, porta `4174`). |
 
-## Visão geral da Versão 1.5.0.0
+## Visão geral da Versão 2.0.0.0
 
 1. **Aplicação Web Integrada (`Aplicacao/SenxCti.Web/wwwroot`):**
    - Servida na mesma origem pela API .NET (`http://localhost:5080`) com autenticação por cookie `HttpOnly` e proteção `CSRF`.
@@ -26,13 +26,13 @@ Esta pasta reúne os artefatos visuais de modelagem do banco de dados e a ferram
 
 - [README Principal](../README.md) — instruções de instalação, configuração privada (`appsettings.Local.json`) e execução.
 - [APIs/README.md](../APIs/README.md) — resumo das rotas da aplicação, clientes e upload de áudio.
-- [Banco_De_Dados/README.md](../Banco_De_Dados/README.md) — guia do schema limpo `1.5.0.0`, migrações e restauração de backups.
+- [Banco_De_Dados/README.md](../Banco_De_Dados/README.md) — guia do schema limpo para a `v2.0.0.0`, migrações e restauração de backups.
 - [BackEnd/SenxCti.Tests/README.md](../BackEnd/SenxCti.Tests/README.md) — suíte de testes automatizados (isolados, IA e integração PostgreSQL).
 
 ## Organização e evidências
 
 Diagnostico é referenciado pelos comandos npm e pelos testes; foi preservado. SVGs em SENX_Figma_Telas são referências visuais, não telas servidas. TranscribeTest permanece laboratório separado. Os diagramas são referências e não substituem o esquema SQL/código atual. Relatórios de trabalho ficam no Obsidian, separados da documentação operacional versionada. Consulte o README principal para ranking e vínculos múltiplos de clientes.
 
-## Prioridade de análise no código atual
+## Recursos consolidados na v2.0.0.0
 
-Apesar da versão exibida permanecer v1.5.0.0, o código inclui `priority` (0 normal, 1 média, 2 alta) e `priorityReason`, independentes da nota. O snapshot prioriza esses registros antes da data. Bancos antigos precisam de `Banco_De_Dados/migrations/1.5.1-prioridade-analise.sql` (nome do arquivo preservado); os schemas de instalação nova já incluem as colunas. Essa migração não foi executada nesta revisão documental.
+A versão `2.0.0.0` consolida `priority` (`0` normal, `1` média, `2` alta) e `priorityReason` independentes da nota, checklist e edição de compromissos na revisão humana, auditoria com trecho da transcrição, exportação visual de relatórios em PDF (A4) compatível com CSP e atribuição de liderança por departamento restrita a administradores. Bancos antigos anteriores à prioridade precisam de `Banco_De_Dados/migrations/1.5.1-prioridade-analise.sql` (nome histórico preservado).

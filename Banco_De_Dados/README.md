@@ -1,6 +1,6 @@
 # Banco PostgreSQL SENX
 
-## Estrutura utilizada pela aplicação v1.5.0.0
+## Estrutura utilizada pela aplicação v2.0.0.0
 
 `senx-1.0.0-limpo.sql` contém o schema base, revisão humana e relatórios, sem ligações/análises fictícias. Inclui uma equipe, um administrador (`admin@senx.com`), um cliente de demonstração e três critérios. A senha inicial é escolhida na execução e armazenada em BCrypt com custo 12; não existe senha padrão publicada.
 
@@ -47,9 +47,9 @@ Backups contêm dados privados, inclusive hashes de senhas após a 0.1.4. Manten
 
 Os nomes dos scripts `senx-1.0.0-limpo.sql` e `recriar-banco-1.0.0.ps1` são históricos e continuam válidos; não foram renomeados. O repositório também cria `ClienteUsuario` e popula vínculos a partir do responsável e das ligações. Essa inicialização ocorre em tempo de execução e requer permissões de criação/escrita; os schemas de instalação nova agora incluem ClienteUsuario, mas não atualizam uma base existente. Valide em banco separado antes de produção. Nenhuma migração foi executada na limpeza de 13/11/2026.
 
-## Prioridade de análise no código atual
+## Prioridades e colunas adicionais na v2.0.0.0
 
-Apesar da versão exibida permanecer v1.5.0.0, o código inclui `priority` (0 normal, 1 média, 2 alta) e `priorityReason`, independentes da nota. O snapshot prioriza esses registros antes da data. Bancos antigos precisam de `Banco_De_Dados/migrations/1.5.1-prioridade-analise.sql` (nome do arquivo preservado); os schemas de instalação nova já incluem as colunas. Essa migração não foi executada nesta revisão documental.
+Na `v2.0.0.0`, os schemas de instalação nova (`senx-1.0.0-limpo.sql` e `neon-setup.sql`) já incluem `Prioridade` e `MotivoPrioridade` em `Analise`, `Compromissos` em `RevisaoHumana`, `ClienteUsuario` e `IdLider` em `Equipe` (FK `ON DELETE SET NULL` para `Usuario`). O repositório também aplica `ADD COLUMN IF NOT EXISTS` de forma idempotente para `RevisaoHumana.Compromissos` e `Equipe.IdLider`. Bancos antigos criados antes da prioridade de análise ainda precisam de `Banco_De_Dados/migrations/1.5.1-prioridade-analise.sql` (nome histórico preservado).
 
 ## Atualização local de prioridade
 

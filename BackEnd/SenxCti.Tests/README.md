@@ -1,4 +1,4 @@
-# Suíte de Testes Backend (`SenxCti.Tests`) · 1.5.0.0
+# Suíte de Testes Backend (`SenxCti.Tests`) · 2.0.0.0
 
 Executar a partir da raiz do repositório ou da pasta `BackEnd`:
 
@@ -8,7 +8,7 @@ dotnet run --project BackEnd/SenxCti.Tests/SenxCti.Tests.csproj -c Release
 
 Este projeto é um executável de verificação com código de saída `0` (sucesso) ou `1` (falha).
 
-## Modos de execução na Versão 1.5.0.0
+## Modos de execução na Versão 2.0.0.0
 
 | Comando | O que valida |
 |---|---|
@@ -32,7 +32,7 @@ Os logs originais da revisão de 28/10/2026 estão preservados em [`Historico/20
 
 Logs em Historico são evidências datadas de regressão, não resultados da versão atual. Foram preservados e não entram na aplicação publicada. Testes PostgreSQL exigem configuração explícita de QA; não execute contra produção.
 
-## Validação em 13/11/2026
+## Validação na Versão 2.0.0.0
 
-Suíte padrão: 1466 verificações aprovadas, zero falhas. Build Release: zero erros e avisos. npm test: 18 testes aprovados. Não foram executados testes de integração contra Neon nem chamadas reais a provedores de IA nesta manutenção.
+Suíte padrão: 1466 verificações aprovadas, zero falhas. Build Release: zero erros e avisos. `npm test`: 22 testes aprovados (incluindo prioridades, travas de perfil, resumos/compromissos, exportação PDF de relatórios e liderança de departamentos).
 

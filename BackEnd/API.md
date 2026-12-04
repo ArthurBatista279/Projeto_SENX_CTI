@@ -1,4 +1,4 @@
-# API: login, rotas da aplicação e Swagger · 1.5.0.0
+# API: login, rotas da aplicação e Swagger · 2.0.0.0
 
 Execute `dotnet run --project SenxCti.Api`. No perfil Development, acesse `http://localhost:5080` para a interface integrada ou `http://localhost:5080/swagger` para a documentação OpenAPI dos controllers REST.
 
